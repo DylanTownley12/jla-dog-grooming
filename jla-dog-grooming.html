@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLA Dog Grooming | Wigan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:     #f0f4f8;
+      --navy:   #1b2d4f;
+      --blue:   #2563eb;
+      --sky:    #dbeafe;
+      --white:  #ffffff;
+      --text:   #1b2d4f;
+      --muted:  #6b82a0;
+      --radius: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    nav { position: sticky; top: 0; z-index: 100; background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 1.25rem; height: 58px; box-shadow: 0 2px 12px rgba(27,45,79,0.3); }
+    .nav-logo { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--white); letter-spacing: 0.04em; }
+    .nav-logo span { color: #60a5fa; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.65); font-size: 0.82rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; transition: color 0.2s; }
+    .nav-links a:hover { color: #60a5fa; }
+    @media (max-width: 600px) { .nav-links { display: none; } }
+
+    .hero { background: var(--navy); color: var(--white); padding: 3.5rem 1.25rem 3rem; position: relative; overflow: hidden; }
+    .hero::before { content: 'JLA'; position: absolute; right: -1rem; top: 50%; transform: translateY(-50%); font-family: 'Syne', sans-serif; font-weight: 800; font-size: 9rem; opacity: 0.04; letter-spacing: -0.05em; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; max-width: 640px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--blue); border-radius: 6px; padding: 0.3rem 0.85rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1.05; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .hero h1 span { color: #60a5fa; }
+    .hero-sub { font-size: 1rem; color: rgba(255,255,255,0.75); margin-bottom: 2rem; max-width: 460px; }
+    .hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: var(--radius); font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--blue); color: var(--white); box-shadow: 0 4px 14px rgba(37,99,235,0.4); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.3); }
+    .btn-whatsapp { background: #25d366; color: #fff; box-shadow: 0 4px 14px rgba(37,211,102,0.3); }
+
+    .trust-bar { background: var(--blue); padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: 0.82rem; color: var(--white); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    section { padding: 3.5rem 1.25rem; }
+    .section-label { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; }
+    h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--navy); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    .section-intro { color: var(--muted); font-size: 1rem; max-width: 500px; margin-bottom: 2rem; }
+
+    .services { background: var(--white); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+    .service-card { background: var(--bg); border-radius: var(--radius); padding: 1.5rem; border-top: 3px solid var(--blue); box-shadow: 0 2px 10px rgba(27,45,79,0.07); transition: transform 0.2s, box-shadow 0.2s; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(27,45,79,0.12); }
+    .service-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .service-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+    .service-price { display: inline-block; margin-top: 0.75rem; font-weight: 700; font-size: 1rem; color: var(--blue); }
+    .price-note { font-size: 0.75rem; color: var(--muted); margin-top: 1.5rem; font-style: italic; }
+
+    .reviews { background: var(--bg); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .review-card { background: var(--white); border-radius: var(--radius); padding: 1.25rem; box-shadow: 0 2px 8px rgba(27,45,79,0.07); }
+    .review-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 0.5rem; }
+    .review-text { font-size: 0.88rem; color: var(--muted); line-height: 1.55; font-style: italic; margin-bottom: 0.75rem; }
+    .review-author { font-weight: 600; font-size: 0.82rem; color: var(--navy); }
+
+    .about { background: var(--white); }
+    .about-inner { max-width: 640px; }
+    .about-inner p { color: var(--muted); margin-bottom: 1rem; }
+    .about-stats { display: flex; gap: 2rem; margin-top: 1.75rem; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.2rem; color: var(--navy); line-height: 1; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .hours { background: var(--bg); }
+    .hours-table { width: 100%; max-width: 420px; border-collapse: collapse; font-size: 0.95rem; }
+    .hours-table tr { border-bottom: 1px solid #d0daea; }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td { padding: 0.6rem 0; }
+    .hours-table td:last-child { text-align: right; font-weight: 600; color: var(--navy); }
+    .closed { color: var(--muted) !important; font-weight: 400 !important; }
+    .hours-note { font-size: 0.78rem; color: var(--muted); margin-top: 1rem; font-style: italic; }
+
+    .contact { background: var(--navy); color: var(--white); }
+    .contact .section-label { color: #60a5fa; }
+    .contact h2 { color: var(--white); }
+    .contact .section-intro { color: rgba(255,255,255,0.6); }
+    .contact-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .contact-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius); padding: 1.25rem; }
+    .contact-card-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #60a5fa; font-weight: 600; margin-bottom: 0.4rem; }
+    .contact-card-value { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+    .contact-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    footer { background: #0d1929; color: #4a6080; text-align: center; padding: 1.25rem; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">JLA <span>Grooming</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">⭐ 5.0 Stars · Wigan</div>
+      <h1>Dog Grooming<br><span>Done Right.</span></h1>
+      <p class="hero-sub">Professional dog grooming in Wigan. Jodie and the team look after your dog like their own — every single time.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Book Now</a>
+        <a href="https://wa.me/447835427352" class="btn btn-outline">💬 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <div class="trust-item">⭐ 5.0 Star Rated</div>
+    <div class="trust-item">🐶 All Breeds Welcome</div>
+    <div class="trust-item">💙 Personal Care</div>
+    <div class="trust-item">📍 Wigan</div>
+  </div>
+
+  <section class="services" id="services">
+    <div class="section-label">What We Offer</div>
+    <h2>Grooming Services</h2>
+    <p class="section-intro">Every dog gets Jodie's full attention and care. No rushing, no shortcuts.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">✂️</div><h3>Full Groom</h3><p>Bath, blow dry, full breed cut, nail trim, ear clean, and finishing spritz.</p><span class="service-price">From £POA</span></div>
+      <div class="service-card"><div class="service-icon">🛁</div><h3>Bath & Brush</h3><p>Full wash, blow dry, and brush out — great between full grooms.</p><span class="service-price">From £POA</span></div>
+      <div class="service-card"><div class="service-icon">💅</div><h3>Nail Trim</h3><p>Quick and calm nail clipping to keep your dog comfortable.</p><span class="service-price">From £POA</span></div>
+      <div class="service-card"><div class="service-icon">🐾</div><h3>Puppy Groom</h3><p>Gentle introduction to grooming — building confidence from day one.</p><span class="service-price">From £POA</span></div>
+    </div>
+    <p class="price-note">* Prices may vary depending on breed and coat condition. Contact us for a quote.</p>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="section-label">What People Say</div>
+    <h2>Trusted by Wigan<br>Dog Owners</h2>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Jodie is a fab dog groomer, always looks after my little dog well!"</p><div class="review-author">Google Review</div></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="section-label">Who We Are</div>
+    <h2>Meet Jodie —<br>Your Dog's Favourite Groomer</h2>
+    <div class="about-inner">
+      <p>JLA Dog Grooming is run by Jodie, a passionate and experienced dog groomer based in Wigan. Every dog that comes in gets treated with patience, care, and genuine love for animals.</p>
+      <p>With a perfect 5-star rating, Jodie's reputation speaks for itself. Book in and see why so many Wigan dog owners keep coming back.</p>
+      <div class="about-stats">
+        <div class="stat"><span class="stat-num">5.0★</span><span class="stat-label">Google Rating</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Local & Independent</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours" id="hours">
+    <div class="section-label">When We're Open</div>
+    <h2>Opening Hours</h2>
+    <table class="hours-table">
+      <tr><td>Monday</td><td>9:00am – 4:00pm</td></tr>
+      <tr><td>Tuesday</td><td>9:00am – 4:00pm</td></tr>
+      <tr><td>Wednesday</td><td>9:00am – 4:00pm</td></tr>
+      <tr><td>Thursday</td><td>9:00am – 4:00pm</td></tr>
+      <tr><td>Friday</td><td>9:00am – 4:00pm</td></tr>
+      <tr><td>Saturday</td><td>9:00am – 4:00pm</td></tr>
+      <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+    </table>
+    <p class="hours-note">Hours may vary on bank holidays. Contact us to confirm your appointment.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-label">Get In Touch</div>
+    <h2>Book Your Dog In</h2>
+    <p class="section-intro">Call or WhatsApp Jodie to get booked in. She'd love to meet your dog!</p>
+    <div class="contact-cards">
+      <div class="contact-card"><div class="contact-card-label">📞 Phone</div><div class="contact-card-value">07835 427352</div></div>
+      <div class="contact-card"><div class="contact-card-label">💬 WhatsApp</div><div class="contact-card-value">07835 427352</div></div>
+      <div class="contact-card"><div class="contact-card-label">📍 Area</div><div class="contact-card-value">Wigan & Surrounding Areas</div></div>
+    </div>
+    <div class="contact-btns">
+      <a href="tel:07835427352" class="btn btn-primary">📞 Call Now</a>
+      <a href="https://wa.me/447835427352" class="btn btn-whatsapp">💬 WhatsApp</a>
+    </div>
+  </section>
+
+  <footer><p>&copy; 2026 JLA Dog Grooming · Wigan · All rights reserved</p></footer>
+</body>
+</html>
